@@ -2,7 +2,20 @@
 
 Game RPG bertema memancing untuk Android & Web, dibangun dengan Flutter.
 
-## Fitur (v0.1)
+## Fitur (v0.2)
+
+- **Ikon aplikasi baru** (ikan + kail + ombak) untuk Android & Web, splash screen gelap dengan logo.
+- **Loading scene** animatif: logo, progress bar, tips bergiliran.
+- **Kunci orientasi potret** + layout mobile (lebar maks 480 pada layar lebar).
+- **Karakter bisa dikustomisasi** (digambar penuh dengan CustomPainter, bukan emoji):
+  - Ekspresi (5): Senyum, Ceria, Serius, Kaget, Marah
+  - Muka/warna kulit (4): Cerah, Sawo, Coklat, Gelap
+  - Rambut (5): Pendek Hitam, Cepak Pirang, Jambul Merah, Panjang Coklat, Ala Punk
+  - Baju (5): Kaos Biru, Kaos Hijau, Jaket Oranye, Kaos Loreng, Tank Merah
+  - Celana (4): Celana Pendek, Jeans Panjang, Cargo Hijau, Krem Santai
+  - Sepatu (5): Sandal, Sneakers Putih, Boot Coklat, Lari Merah, Kuning
+  - Avatar tampil di header pemain, Profil, dan tab **Karakter**.
+- **Pengaturan grafis** di Profil: kualitas grafis Low/Sedang/Tinggi (memengaruhi detail animasi air & efek gelembung) dan Target FPS **60 / 90 / 120** (mengatur refresh-rate layar via MethodChannel Android + interval tick minigame).
 
 - **Main sebagai Guest** — tanpa daftar/login; Guest ID acak (`G-xxxxxx`) dan progres tersimpan otomatis di perangkat.
 - **Ganti nama** — 1× gratis; berikutnya lewat **Request Nama** (diajukan ke admin; ada tombol demo persetujuan admin di Profil).
@@ -34,6 +47,10 @@ lib/
   models.dart               # Rarity, FishSpecies, Location, Rod, Bait, DexEntry, RenameRequest
   data.dart                 # katalog ikan (30), lokasi (5), pancingan (5), umpan (5)
   state.dart                # GameState (ChangeNotifier) + simpan/muat shared_preferences
+  character.dart            # CharacterStyle + CharacterAvatar (CustomPainter)
+  display.dart              # MethodChannel pengatur refresh-rate (FPS)
+  screens/loading_screen.dart # Loading scene
+  screens/character_screen.dart # Tab Karakter (kustomisasi)
   screens/home_screen.dart  # tab Mancing (pilih lokasi)
   screens/fishing_screen.dart # minigame lempar → tarik → hasil
   screens/dex_screen.dart   # Buku Ikan

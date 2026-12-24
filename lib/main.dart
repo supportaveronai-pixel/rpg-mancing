@@ -1,10 +1,16 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'screens/home_screen.dart';
+import 'screens/loading_screen.dart';
 import 'state.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Game mobile: kunci orientasi potret
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
   final state = GameState();
   await state.load();
   runApp(RpgMancingApp(state: state));
@@ -53,7 +59,15 @@ class RpgMancingApp extends StatelessWidget {
               behavior: SnackBarBehavior.floating,
             ),
           ),
-          home: HomeScreen(state: state),
+          home: LoadingScreen(state: state),
+          builder: (context, child) => Container(
+            color: const Color(0xFF04121E),
+            alignment: Alignment.center,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: child,
+            ),
+          ),
         );
       },
     );

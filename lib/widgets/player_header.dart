@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../character.dart';
 import '../main.dart';
 import '../state.dart';
 
@@ -33,7 +34,7 @@ class PlayerHeader extends StatelessWidget {
                   color: const Color(0xFF173F5C),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: const Text('🎣', style: TextStyle(fontSize: 26)),
+                child: CharacterAvatar(style: state.character, size: 28),
               ),
               const SizedBox(width: 12),
               Expanded(

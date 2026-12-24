@@ -4,6 +4,7 @@ import '../data.dart';
 import '../models.dart';
 import '../state.dart';
 import '../widgets/player_header.dart';
+import 'character_screen.dart';
 import 'dex_screen.dart';
 import 'fishing_screen.dart';
 import 'profile_screen.dart';
@@ -25,13 +26,15 @@ class _HomeScreenState extends State<HomeScreen> {
     final state = widget.state;
     final pages = [
       _LocationsTab(state: state),
+      CharacterScreen(state: state),
       DexScreen(state: state),
       ShopScreen(state: state),
       ProfileScreen(state: state),
     ];
-    const titles = ['Mancing', 'Buku Ikan', 'Toko', 'Profil'];
+    const titles = ['Mancing', 'Karakter', 'Buku Ikan', 'Toko', 'Profil'];
     const icons = [
       Icons.phishing,
+      Icons.face_retouching_natural,
       Icons.menu_book,
       Icons.storefront,
       Icons.person,
@@ -53,7 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: const Color(0xFF0B2238),
         indicatorColor: const Color(0xFF1C4A6B),
         destinations: [
-          for (var i = 0; i < 4; i++)
+          for (var i = 0; i < pages.length; i++)
             NavigationDestination(icon: Icon(icons[i]), label: titles[i]),
         ],
       ),

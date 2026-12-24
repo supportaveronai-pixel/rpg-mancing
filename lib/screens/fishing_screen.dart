@@ -106,7 +106,9 @@ class _FishingScreenState extends State<FishingScreen> {
         (0.85 + fish.rarity.index * 0.06) *
         (0.9 + rod.speed * 0.12);
     _tick?.cancel();
-    _tick = Timer.periodic(const Duration(milliseconds: 20), (_) {
+    // Interval tick mengikuti target FPS (60/90/120)
+    final tickMs = max(6, 1000 ~/ widget.state.fpsTarget);
+    _tick = Timer.periodic(Duration(milliseconds: tickMs), (_) {
       if (!mounted || _phase != _Phase.reel) return;
       setState(() {
         _pointer += _dir * step;
@@ -328,7 +330,8 @@ class _FishingScreenState extends State<FishingScreen> {
                 Positioned.fill(
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(22),
-                    child: CustomPaint(painter: _WaterPainter()),
+                    child: CustomPaint(
+                        painter: _WaterPainter(widget.state.quality)),
                   ),
                 ),
                 if (_phase == _Phase.idle)
@@ -536,23 +539,38 @@ class _FishingScreenState extends State<FishingScreen> {
 }
 
 class _WaterPainter extends CustomPainter {
+  final int quality; // 0 rendah, 1 sedang, 2 tinggi
+  _WaterPainter(this.quality);
+
   @override
   void paint(Canvas canvas, Size size) {
-    final p = Paint()
-      ..color = const Color(0x2217BFA8)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
-    for (var i = 0; i < 4; i++) {
-      final y = size.height * (0.30 + i * 0.16);
+    final lines = quality == 0 ? 2 : (quality == 1 ? 4 : 6);
+    for (var i = 0; i < lines; i++) {
+      final p = Paint()
+        ..color = const Color(0x2217BFA8)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = quality == 0 ? 1.2 : 1.5;
+      final y = size.height * (0.22 + i * (0.62 / lines));
       final path = Path()..moveTo(0, y);
+      final amp = quality == 0 ? 4.0 : 8.0;
       for (var x = 0.0; x <= size.width; x += 18) {
         path.quadraticBezierTo(
-            x + 9, y + (i.isEven ? 8 : -8), x + 18, y);
+            x + 9, y + (i.isEven ? amp : -amp), x + 18, y);
       }
       canvas.drawPath(path, p);
+    }
+    // efek gelembung hanya di kualitas tinggi
+    if (quality == 2) {
+      final b = Paint()..color = const Color(0x33BFF7EF);
+      for (var i = 0; i < 10; i++) {
+        final bx = (i * 97.0) % size.width;
+        final by = size.height * 0.25 + ((i * 53.0) % (size.height * 0.5));
+        canvas.drawCircle(Offset(bx, by), 2.0 + (i % 3), b);
+      }
     }
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _WaterPainter oldDelegate) =>
+      oldDelegate.quality != quality;
 }

@@ -4,7 +4,9 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'character.dart';
 import 'data.dart';
+import 'display.dart';
 import 'models.dart';
 
 class GameState extends ChangeNotifier {
@@ -26,6 +28,11 @@ class GameState extends ChangeNotifier {
   double biggestCatch = 0;
   bool renameUsed = false;
   List<RenameRequest> requests = [];
+
+  // Kustomisasi karakter & grafis
+  CharacterStyle character = CharacterStyle();
+  int quality = 2; // 0 low, 1 medium, 2 high
+  int fpsTarget = 60; // 60 / 90 / 120
 
   Rod get rod => rodById(rodId);
   int get xpNeeded => 100 + (level - 1) * 60;
@@ -61,6 +68,10 @@ class GameState extends ChangeNotifier {
           for (final r in ((j['requests'] ?? []) as List))
             RenameRequest.fromJson(Map<String, dynamic>.from(r as Map))
         ];
+        character = CharacterStyle.fromJson(
+            Map<String, dynamic>.from((j['character'] ?? {}) as Map));
+        quality = ((j['quality'] ?? 2) as int).clamp(0, 2);
+        fpsTarget = ((j['fpsTarget'] ?? 60) as int).clamp(60, 120);
       } catch (_) {
         // data rusak -> buat baru
       }
@@ -91,6 +102,9 @@ class GameState extends ChangeNotifier {
       'biggestCatch': biggestCatch,
       'renameUsed': renameUsed,
       'requests': requests.map((r) => r.toJson()).toList(),
+      'character': character.toJson(),
+      'quality': quality,
+      'fpsTarget': fpsTarget,
     };
     await prefs.setString(_prefsKey, jsonEncode(j));
   }
@@ -224,5 +238,25 @@ class GameState extends ChangeNotifier {
     requests[index].status = 'approved';
     _save();
     notifyListeners();
+  }
+
+  // ---------------- Karakter & Grafis ----------------
+  void setCharacter(CharacterStyle c) {
+    character = c;
+    _save();
+    notifyListeners();
+  }
+
+  Future<void> setQuality(int q) async {
+    quality = q.clamp(0, 2);
+    _save();
+    notifyListeners();
+  }
+
+  Future<void> setFps(int fps) async {
+    fpsTarget = fps;
+    _save();
+    notifyListeners();
+    await Display.setFps(fps);
   }
 }

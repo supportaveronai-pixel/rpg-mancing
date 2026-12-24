@@ -1,11 +1,11 @@
 {
-    "name": "rpg_mancing",
-    "short_name": "rpg_mancing",
+    "name": "RPG Mancing",
+    "short_name": "RPG Mancing",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#071B2E",
+    "theme_color": "#071B2E",
+    "description": "RPG Mancing - game RPG bertema memancing.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

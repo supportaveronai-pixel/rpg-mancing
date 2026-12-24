@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../character.dart';
 import '../main.dart';
 import '../state.dart';
 
@@ -55,10 +56,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           child: Row(
             children: [
-              const CircleAvatar(
-                radius: 28,
-                backgroundColor: Color(0xFF173F5C),
-                child: Text('🎣', style: TextStyle(fontSize: 28)),
+              Container(
+                width: 66,
+                height: 66,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                  color: Color(0xFF173F5C),
+                  shape: BoxShape.circle,
+                ),
+                child: CharacterAvatar(style: state.character, size: 38),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -92,6 +98,68 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 child: _stat('Terbesar',
                     '${state.biggestCatch.toStringAsFixed(2)} kg', '🏆')),
           ],
+        ),
+        const SizedBox(height: 18),
+        _sectionTitle('PENGATURAN GRAFIS'),
+        const SizedBox(height: 8),
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: const Color(0xFF0E2A44),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: const Color(0xFF1D4566)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Kualitas Grafis',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final q in const [
+                    (0, 'Rendah', '⚡'),
+                    (1, 'Sedang', '⚖️'),
+                    (2, 'Tinggi', '✨')
+                  ])
+                    ChoiceChip(
+                      selected: state.quality == q.$1,
+                      onSelected: (_) => state.setQuality(q.$1),
+                      label: Text('${q.$3} ${q.$2}',
+                          style: const TextStyle(fontSize: 12)),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              const Text('Target FPS',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final f in const [60, 90, 120])
+                    ChoiceChip(
+                      selected: state.fpsTarget == f,
+                      onSelected: (_) async {
+                        await state.setFps(f);
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                              content: Text(
+                                  'Target $f FPS diterapkan (jika didukung layar)')));
+                        }
+                      },
+                      label: Text('$f FPS',
+                          style: const TextStyle(fontSize: 12)),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                  'Kualitas grafis memengaruhi detail animasi air & efek. Target FPS menyesuaikan refresh-rate layar pada perangkat yang mendukung (60/90/120 Hz).',
+                  style: TextStyle(fontSize: 10, color: Color(0xFF7FA9C6))),
+            ],
+          ),
         ),
         const SizedBox(height: 18),
         _sectionTitle(state.canFreeRename
