@@ -30,24 +30,21 @@ def make_icon(size=S, maskable=False):
     img.alpha_composite(glow)
 
     d = ImageDraw.Draw(img)
-    # bingkai rounded
-    if not maskable:
-        d.rounded_rectangle((28, 28, S - 28, S - 28), radius=210,
-                            outline=(127, 240, 224, 150), width=10)
+    # (bingkai dihilangkan agar tidak menumpuk dengan teks / masker ikon)
 
-    # gelombang laut
-    for k, (y0, alpha, amp) in enumerate([(700, 90, 26), (790, 110, 22), (880, 150, 18)]):
+    # gelombang laut (2 garis, di belakang ikan)
+    for k, (y0, alpha, amp) in enumerate([(690, 70, 22), (760, 90, 16)]):
         pts = []
         for x in range(0, S + 1, 8):
-            y = y0 + math.sin((x / S) * math.pi * 4 + k * 1.3) * amp
+            y = y0 + math.sin((x / S) * math.pi * 3 + k * 1.3) * amp
             pts.append((x, y))
         layer = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-        ImageDraw.Draw(layer).line(pts, fill=(53, 208, 186, alpha), width=16, joint="curve")
+        ImageDraw.Draw(layer).line(pts, fill=(53, 208, 186, alpha), width=14, joint="curve")
         img.alpha_composite(layer)
 
     d = ImageDraw.Draw(img)
-    scale = 0.78 if maskable else 1.0
-    cx, cy = S // 2, int(S * 0.46)
+    scale = 0.80 if maskable else 1.02
+    cx, cy = S // 2, int(S * 0.43)
 
     def P(x, y):
         return (cx + (x - 512) * scale, cy + (y - 470) * scale)
@@ -74,15 +71,7 @@ def make_icon(size=S, maskable=False):
     img.alpha_composite(hl)
     d = ImageDraw.Draw(img)
 
-    # sisik
-    for i in range(4):
-        for j in range(3):
-            x = 360 + i * 86 + (j % 2) * 26
-            y = 430 + j * 44
-            p = P(x, y)
-            r = 22 * scale
-            d.arc([p[0] - r, p[1] - r, p[0] + r, p[1] + r], 20, 160,
-                  fill=(255, 200, 110, 160), width=5)
+    # (sisik dihapus agar bersih pada ukuran kecil)
 
     # mata
     ex, ey = P(680, 430)
@@ -106,30 +95,31 @@ def make_icon(size=S, maskable=False):
         d.ellipse([p[0] - br, p[1] - br, p[0] + br, p[1] + br],
                   outline=(210, 250, 245, 200), width=5)
 
-    # kail / hook membentang dari atas
-    hx, hy = P(600, 190)
-    hx, hy = hx, hy
-    d.line([(S // 2 + 40, 20), (hx, hy)], fill=(240, 250, 255, 230), width=7)
-    hook_r = 34 * scale
-    d.arc([hx - hook_r, hy, hx + hook_r, hy + 2 * hook_r], 300, 170,
-          fill=(240, 250, 255, 240), width=int(10 * scale))
-    d.line([(hx - hook_r, hy + hook_r), (hx - hook_r - 6, hy + hook_r + 20 * scale)],
-           fill=(240, 250, 255, 240), width=int(10 * scale))
+    # kail tebal di depan mulut ikan (seolah ikan hampir tergoda)
+    hx, hy = P(835, 470)
+    top_pt = (int(S * 0.74), 0)
+    for w, col in [(22, (4, 20, 34, 200)), (12, (240, 250, 255, 255))]:
+        d.line([top_pt, (hx, hy)], fill=col, width=w)
+        hook_r = 44 * scale
+        d.arc([hx - hook_r, hy, hx + hook_r, hy + 2 * hook_r], 300, 170,
+              fill=col, width=w)
+        d.line([(hx - hook_r, hy + hook_r), (hx - hook_r - 4, hy + hook_r + 26 * scale)],
+               fill=col, width=w)
 
-    # sparkle
-    for (sx, sy, sr) in [(260, 220, 10), (920, 600, 9), (150, 640, 7), (880, 430, 6)]:
-        d.ellipse([sx - sr, sy - sr, sx + sr, sy + sr], fill=(255, 255, 255, 190))
+    # sparkle (hanya 2)
+    for (sx, sy, sr) in [(250, 210, 12), (900, 560, 9)]:
+        d.ellipse([sx - sr, sy - sr, sx + sr, sy + sr], fill=(255, 255, 255, 170))
 
     # teks
     try:
-        fs = int(112 * scale)
+        fs = int(100 * scale)
         font = ImageFont.truetype(FONT_B, fs)
         text = "RPG MANCING"
         tb = d.textbbox((0, 0), text, font=font)
         tw = tb[2] - tb[0]
-        ty = int(S * 0.855) if not maskable else int(S * 0.80)
+        ty = int(S * 0.865) if not maskable else int(S * 0.80)
         tx = (S - tw) // 2
-        d.text((tx + 4, ty + 6), text, font=font, fill=(0, 0, 0, 180))
+        d.text((tx + 4, ty + 6), text, font=font, fill=(0, 0, 0, 170))
         d.text((tx, ty), text, font=font, fill=(255, 255, 255, 255))
     except Exception as e:
         print("font err", e)
