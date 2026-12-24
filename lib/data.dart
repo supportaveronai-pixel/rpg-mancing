@@ -1,0 +1,170 @@
+import 'package:material_ui/material_ui.dart';
+import 'models.dart';
+
+const List<FishingLocation> kLocations = [
+  FishingLocation(
+    id: 'kolam',
+    name: 'Kolam Desa',
+    emoji: '🏞️',
+    desc: 'Kolam tenang dekat rumah warga. Cocok untuk pemancing pemula.',
+    requiredLevel: 1,
+    gradient: [Color(0xFF2E7D32), Color(0xFF66BB6A)],
+  ),
+  FishingLocation(
+    id: 'sungai',
+    name: 'Sungai Jernih',
+    emoji: '⛲',
+    desc: 'Arus deras dengan ikan sungai yang lincah.',
+    requiredLevel: 3,
+    gradient: [Color(0xFF0277BD), Color(0xFF4FC3F7)],
+  ),
+  FishingLocation(
+    id: 'danau',
+    name: 'Danau Tenang',
+    emoji: '🌅',
+    desc: 'Danau luas berkabut, tempat ikan besar bersembunyi.',
+    requiredLevel: 6,
+    gradient: [Color(0xFF4527A0), Color(0xFF7E57C2)],
+  ),
+  FishingLocation(
+    id: 'pantai',
+    name: 'Pantai Karang',
+    emoji: '🏖️',
+    desc: 'Air asin dan terumbu karang penuh ikan eksotis.',
+    requiredLevel: 10,
+    gradient: [Color(0xFF00695C), Color(0xFF26A69A)],
+  ),
+  FishingLocation(
+    id: 'laut',
+    name: 'Laut Dalam',
+    emoji: '🌊',
+    desc: 'Samudra gelap yang dihuni monster legendaris.',
+    requiredLevel: 15,
+    gradient: [Color(0xFF0D1B5E), Color(0xFF1E88E5)],
+  ),
+];
+
+const List<FishSpecies> kFish = [
+  // ---- Kolam Desa ----
+  FishSpecies(id: 'lele', name: 'Ikan Lele', emoji: '🐟', rarity: Rarity.common,
+      minWeight: 0.3, maxWeight: 2.5, basePrice: 25, xp: 10,
+      locationIds: ['kolam'], rarityWeight: 45),
+  FishSpecies(id: 'nila', name: 'Ikan Nila', emoji: '🐠', rarity: Rarity.common,
+      minWeight: 0.2, maxWeight: 1.8, basePrice: 30, xp: 12,
+      locationIds: ['kolam'], rarityWeight: 40),
+  FishSpecies(id: 'mas', name: 'Ikan Mas', emoji: '🎏', rarity: Rarity.rare,
+      minWeight: 0.5, maxWeight: 4.0, basePrice: 80, xp: 25,
+      locationIds: ['kolam'], rarityWeight: 12),
+  FishSpecies(id: 'koi', name: 'Koi Mas', emoji: '🎏', rarity: Rarity.epic,
+      minWeight: 1.0, maxWeight: 6.0, basePrice: 260, xp: 60,
+      locationIds: ['kolam'], minLevel: 2, rarityWeight: 3),
+  FishSpecies(id: 'emas_ajaib', name: 'Ikan Emas Ajaib', emoji: '✨', rarity: Rarity.legendary,
+      minWeight: 0.8, maxWeight: 3.0, basePrice: 1200, xp: 180,
+      locationIds: ['kolam'], minLevel: 4, rarityWeight: 0.6),
+
+  // ---- Sungai Jernih ----
+  FishSpecies(id: 'gabus', name: 'Ikan Gabus', emoji: '🐟', rarity: Rarity.common,
+      minWeight: 0.4, maxWeight: 3.0, basePrice: 40, xp: 15,
+      locationIds: ['sungai'], rarityWeight: 42),
+  FishSpecies(id: 'tawes', name: 'Ikan Tawes', emoji: '🐠', rarity: Rarity.common,
+      minWeight: 0.2, maxWeight: 1.5, basePrice: 35, xp: 14,
+      locationIds: ['sungai'], rarityWeight: 38),
+  FishSpecies(id: 'baung', name: 'Ikan Baung', emoji: '🐟', rarity: Rarity.rare,
+      minWeight: 0.6, maxWeight: 5.0, basePrice: 120, xp: 35,
+      locationIds: ['sungai'], rarityWeight: 12),
+  FishSpecies(id: 'belida', name: 'Ikan Belida', emoji: '🐊', rarity: Rarity.epic,
+      minWeight: 1.2, maxWeight: 8.0, basePrice: 420, xp: 90,
+      locationIds: ['sungai'], minLevel: 5, rarityWeight: 2.5),
+  FishSpecies(id: 'arwana', name: 'Arwana Siluman', emoji: '🐉', rarity: Rarity.legendary,
+      minWeight: 2.0, maxWeight: 12.0, basePrice: 2200, xp: 300,
+      locationIds: ['sungai'], minLevel: 8, rarityWeight: 0.5),
+
+  // ---- Danau Tenang ----
+  FishSpecies(id: 'mujair', name: 'Ikan Mujair', emoji: '🐟', rarity: Rarity.common,
+      minWeight: 0.3, maxWeight: 2.0, basePrice: 55, xp: 20,
+      locationIds: ['danau'], rarityWeight: 40),
+  FishSpecies(id: 'bawal', name: 'Ikan Bawal', emoji: '🐠', rarity: Rarity.common,
+      minWeight: 0.5, maxWeight: 3.5, basePrice: 70, xp: 24,
+      locationIds: ['danau'], rarityWeight: 32),
+  FishSpecies(id: 'kakap_danau', name: 'Kakap Danau', emoji: '🐟', rarity: Rarity.rare,
+      minWeight: 1.0, maxWeight: 7.0, basePrice: 210, xp: 55,
+      locationIds: ['danau'], rarityWeight: 11),
+  FishSpecies(id: 'uceng', name: 'Uceng Emas', emoji: '✨', rarity: Rarity.epic,
+      minWeight: 0.2, maxWeight: 0.9, basePrice: 700, xp: 140,
+      locationIds: ['danau'], minLevel: 8, rarityWeight: 2.2),
+  FishSpecies(id: 'titan_danau', name: 'Titan Danau', emoji: '🦕', rarity: Rarity.legendary,
+      minWeight: 6.0, maxWeight: 40.0, basePrice: 4000, xp: 480,
+      locationIds: ['danau'], minLevel: 12, rarityWeight: 0.4),
+
+  // ---- Pantai Karang ----
+  FishSpecies(id: 'kerapu', name: 'Kerapu', emoji: '🐟', rarity: Rarity.common,
+      minWeight: 0.5, maxWeight: 4.0, basePrice: 90, xp: 30,
+      locationIds: ['pantai'], rarityWeight: 38),
+  FishSpecies(id: 'kakap_merah', name: 'Kakap Merah', emoji: '🐠', rarity: Rarity.rare,
+      minWeight: 0.8, maxWeight: 6.0, basePrice: 280, xp: 70,
+      locationIds: ['pantai'], rarityWeight: 12),
+  FishSpecies(id: 'barakuda', name: 'Barakuda', emoji: '🐟', rarity: Rarity.rare,
+      minWeight: 1.5, maxWeight: 10.0, basePrice: 350, xp: 85,
+      locationIds: ['pantai'], rarityWeight: 9),
+  FishSpecies(id: 'hiu_karang', name: 'Hiu Karang', emoji: '🦈', rarity: Rarity.epic,
+      minWeight: 3.0, maxWeight: 25.0, basePrice: 1100, xp: 220,
+      locationIds: ['pantai'], minLevel: 13, rarityWeight: 1.8),
+  FishSpecies(id: 'marlin_biru', name: 'Marlin Biru', emoji: '🐬', rarity: Rarity.epic,
+      minWeight: 5.0, maxWeight: 35.0, basePrice: 1500, xp: 260,
+      locationIds: ['pantai'], minLevel: 14, rarityWeight: 1.2),
+  FishSpecies(id: 'golden_marlin', name: 'Golden Marlin', emoji: '🌟', rarity: Rarity.legendary,
+      minWeight: 8.0, maxWeight: 50.0, basePrice: 6000, xp: 650,
+      locationIds: ['pantai'], minLevel: 16, rarityWeight: 0.35),
+
+  // ---- Laut Dalam ----
+  FishSpecies(id: 'tuna', name: 'Tuna', emoji: '🐟', rarity: Rarity.common,
+      minWeight: 2.0, maxWeight: 15.0, basePrice: 160, xp: 45,
+      locationIds: ['laut'], rarityWeight: 35),
+  FishSpecies(id: 'cakalang', name: 'Cakalang', emoji: '🐠', rarity: Rarity.common,
+      minWeight: 1.0, maxWeight: 8.0, basePrice: 130, xp: 40,
+      locationIds: ['laut'], rarityWeight: 32),
+  FishSpecies(id: 'tenggiri', name: 'Tenggiri', emoji: '🐟', rarity: Rarity.rare,
+      minWeight: 2.0, maxWeight: 20.0, basePrice: 520, xp: 110,
+      locationIds: ['laut'], rarityWeight: 10),
+  FishSpecies(id: 'layaran', name: 'Layaran', emoji: '🐟', rarity: Rarity.epic,
+      minWeight: 10.0, maxWeight: 60.0, basePrice: 2400, xp: 380,
+      locationIds: ['laut'], minLevel: 18, rarityWeight: 2.0),
+  FishSpecies(id: 'hiu_putih', name: 'Hiu Putih', emoji: '🦈', rarity: Rarity.epic,
+      minWeight: 15.0, maxWeight: 90.0, basePrice: 3200, xp: 450,
+      locationIds: ['laut'], minLevel: 17, rarityWeight: 1.6),
+  FishSpecies(id: 'paus_biru', name: 'Paus Biru', emoji: '🐋', rarity: Rarity.legendary,
+      minWeight: 40.0, maxWeight: 200.0, basePrice: 12000, xp: 1100,
+      locationIds: ['laut'], minLevel: 20, rarityWeight: 0.45),
+  FishSpecies(id: 'kraken', name: 'Kraken', emoji: '🐙', rarity: Rarity.mythic,
+      minWeight: 30.0, maxWeight: 150.0, basePrice: 30000, xp: 2200,
+      locationIds: ['laut'], minLevel: 22, rarityWeight: 0.12),
+  FishSpecies(id: 'leviathan', name: 'Leviathan', emoji: '🐉', rarity: Rarity.mythic,
+      minWeight: 80.0, maxWeight: 400.0, basePrice: 50000, xp: 3500,
+      locationIds: ['laut'], minLevel: 25, rarityWeight: 0.06),
+];
+
+const List<Rod> kRods = [
+  Rod(id: 'bambu', name: 'Pancing Bambu', emoji: '🎣', desc: 'Sederhana tapi setia.',
+      price: 0, strength: 1.0, speed: 1.0, luck: 1.0),
+  Rod(id: 'karbon', name: 'Pancing Karbon', emoji: '🎣', desc: 'Ringan dan kuat.',
+      price: 800, strength: 1.3, speed: 1.25, luck: 1.15),
+  Rod(id: 'fiber', name: 'Pancing Fiberglass', emoji: '🎣', desc: 'Tahan tarikan ikan besar.',
+      price: 3000, strength: 1.6, speed: 1.5, luck: 1.35),
+  Rod(id: 'emas', name: 'Pancing Emas', emoji: '🏆', desc: 'Memikat ikan langka.',
+      price: 12000, strength: 2.0, speed: 1.8, luck: 1.7),
+  Rod(id: 'naga', name: 'Pancing Naga', emoji: '🐉', desc: 'Pancing legendaris para master.',
+      price: 45000, strength: 2.6, speed: 2.2, luck: 2.3),
+];
+
+const List<Bait> kBaits = [
+  Bait(id: 'cacing', name: 'Cacing', emoji: '🪱', desc: 'Umpan klasik.', price: 10, luck: 1.0),
+  Bait(id: 'roti', name: 'Roti', emoji: '🍞', desc: 'Disukai ikan kecil.', price: 30, luck: 1.12),
+  Bait(id: 'udang', name: 'Udang Segar', emoji: '🦐', desc: 'Aroma kuat.', price: 90, luck: 1.35),
+  Bait(id: 'kilau', name: 'Umpan Kilau', emoji: '✨', desc: 'Berkilau memikat ikan langka.', price: 320, luck: 1.8),
+  Bait(id: 'naga', name: 'Umpan Naga', emoji: '🔥', desc: 'Mengundang monster laut.', price: 1200, luck: 2.6),
+];
+
+FishSpecies fishById(String id) => kFish.firstWhere((f) => f.id == id);
+FishingLocation locationById(String id) => kLocations.firstWhere((l) => l.id == id);
+Rod rodById(String id) => kRods.firstWhere((r) => r.id == id);
+Bait baitById(String id) => kBaits.firstWhere((b) => b.id == id);
